@@ -1,0 +1,100 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# IDE / editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+*.sublime-project
+*.sublime-workspace
+
+# Testing / coverage
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+coverage.xml
+*.cover
+.hypothesis/
+
+# Type checking / linting
+.mypy_cache/
+.ruff_cache/
+.dmypy.json
+dmypy.json
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Project data (keep directory structure, ignore contents)
+data/pcaps/*
+!data/pcaps/.gitkeep
+data/zeek_logs/*
+!data/zeek_logs/.gitkeep
+data/sample_graphs/*
+!data/sample_graphs/.gitkeep
+
+# Docker / runtime
+docker/volumes/
+*.pid
+
+# Secrets / local config
+.env.local
+.env.*.local
+secrets/
+*.pem
+*.key
+
+# Zeek / network analysis artifacts
+*.pcap
+*.pcapng
+*.cap
+
+# Neo4j local dumps
+*.dump
+
+# Containerlab runtime state
+.clab/
+
+# Jupyter
+.ipynb_checkpoints/
