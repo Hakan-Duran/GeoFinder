@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import threading
 from datetime import UTC, datetime
-from pathlib import Path
 
 import structlog
 
@@ -74,7 +73,7 @@ class ContainerlabPcapCapturer:
                         "GEOFINDER_TRAFFIC_DURATION": str(duration_seconds),
                     },
                 )
-            except Exception as exc:  # noqa: BLE001 - surface background traffic failures
+            except Exception as exc:
                 traffic_error.append(exc)
 
         if with_traffic:

@@ -277,12 +277,17 @@ class ContainerlabCliAdapter:
         input_text: str | None = None,
     ) -> str:
         result = self._run_result(args, input_text=input_text)
-        if check and result.returncode == 0 and args and args[0] == "exec":
-            if "Failed to execute command" in result.stderr:
-                command = [self._binary, *args]
-                stderr = result.stderr.strip() or result.stdout.strip()
-                msg = f"Containerlab command failed ({' '.join(command)}): {stderr}"
-                raise LabError(msg)
+        if (
+            check
+            and result.returncode == 0
+            and args
+            and args[0] == "exec"
+            and "Failed to execute command" in result.stderr
+        ):
+            command = [self._binary, *args]
+            stderr = result.stderr.strip() or result.stdout.strip()
+            msg = f"Containerlab command failed ({' '.join(command)}): {stderr}"
+            raise LabError(msg)
         if check and result.returncode != 0:
             command = [self._binary, *args]
             stderr = result.stderr.strip() or result.stdout.strip()

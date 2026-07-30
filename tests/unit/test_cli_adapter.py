@@ -59,10 +59,7 @@ def test_build_remote_exec_cmd_without_env() -> None:
 def test_read_lab_name_from_topology(tmp_path: Path) -> None:
     topology_file = tmp_path / "basic-network.clab.yml"
     topology_file.write_text(
-        "name: geofinder-basic\n"
-        "topology:\n"
-        "  nodes:\n"
-        "    client:\n",
+        "name: geofinder-basic\n" "topology:\n" "  nodes:\n" "    client:\n",
         encoding="utf-8",
     )
     topology = LabTopology(
