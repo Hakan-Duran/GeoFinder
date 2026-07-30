@@ -2,13 +2,22 @@
 
 Sample configurations, topologies, and workflows for learning and testing.
 
-## Planned Contents
+## Containerlab Topologies
 
-- Containerlab topology files (`.clab.yml`)
-- Sample investigation workflows
+See [`topologies/`](topologies/) for network lab definitions:
+
+- **basic-network** — client/server lab with HTTP, ICMP, and DNS traffic
+- **custom/** — drop your own `.clab.yml` files here
+
+```bash
+geofinder lab list-topologies
+geofinder lab deploy basic-network
+geofinder lab traffic basic-network
+geofinder lab capture basic-network
+```
+
+## Planned
+
 - MITRE ATT&CK scenario playbooks
+- Sample investigation workflows
 - Minimal PCAP processing examples
-
-## Note
-
-Example data files (PCAPs, logs) are stored in `data/` and are gitignored due to size.

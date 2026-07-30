@@ -68,12 +68,13 @@ select = [
     "UP",  # pyupgrade
     "ARG", # flake8-unused-arguments
     "SIM", # flake8-simplify
-    "TCH", # flake8-type-checking
     "PTH", # flake8-use-pathlib
     "RUF", # ruff-specific rules
 ]
 ignore = [
     "ARG001", # unused function argument (common in interfaces/stubs)
+    "TC001",  # type-checking block imports (too noisy with future annotations)
+    "TC003",  # type-checking block stdlib imports
 ]
 
 [tool.ruff.lint.isort]

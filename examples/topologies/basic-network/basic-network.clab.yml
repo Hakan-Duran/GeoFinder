@@ -1,0 +1,23 @@
+name: geofinder-basic
+
+topology:
+  nodes:
+    client:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool
+      exec:
+        - ip link set eth1 up
+        - ip addr add 10.0.0.1/24 dev eth1
+        - ip -br a
+
+    server:
+      kind: linux
+      image: ghcr.io/srl-labs/network-multitool
+      exec:
+        - ip link set eth1 up
+        - ip addr add 10.0.0.2/24 dev eth1
+        - sh -c "python3 -m http.server 8080 --bind 0.0.0.0 &"
+
+  links:
+    - endpoints: ["client:eth1", "server:eth1"]
+      ipv4: ["10.0.0.1/24", "10.0.0.2/24"]
