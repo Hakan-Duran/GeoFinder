@@ -23,13 +23,13 @@ class LabManager(Protocol):
         """Inspect a deployed topology."""
         ...
 
-    def exec_script(
+    def copy_and_run_traffic_generator(
         self,
         topology: LabTopology,
         node: str,
-        script_path: Path,
+        traffic_script_path: Path,
         *,
         env: dict[str, str] | None = None,
     ) -> str:
-        """Execute a shell script inside a lab node."""
+        """Copy a traffic generator script into a node and run it."""
         ...

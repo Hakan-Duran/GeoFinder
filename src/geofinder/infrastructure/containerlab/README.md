@@ -4,7 +4,7 @@ Adapter for Containerlab network topology simulation.
 
 ## Implemented
 
-- `cli_adapter.py` — deploy, destroy, inspect, exec, tcpdump via `clab` CLI
+- `cli_adapter.py` — deploy, destroy, inspect, traffic generation, tcpdump via `clab` CLI
 - `topology_registry.py` — discover built-in and user-defined topologies
 - `pcap_capturer.py` — capture PCAP files from running labs
 

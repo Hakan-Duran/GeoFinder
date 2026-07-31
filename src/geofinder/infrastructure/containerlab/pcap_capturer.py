@@ -64,7 +64,7 @@ class ContainerlabPcapCapturer:
 
         def _run_traffic() -> None:
             try:
-                self._lab_manager.exec_script(
+                self._lab_manager.copy_and_run_traffic_generator(
                     topology,
                     source_node,
                     traffic_script,

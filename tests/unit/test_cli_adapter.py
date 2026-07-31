@@ -1,4 +1,4 @@
-"""Tests for containerlab exec command preparation."""
+"""Tests for containerlab adapter helpers."""
 
 from pathlib import Path
 
@@ -9,7 +9,6 @@ from geofinder.infrastructure.containerlab.cli_adapter import (
     _format_exec_env,
     _node_label_filter,
     _parse_inspect_json,
-    _prepare_exec_command,
     _read_lab_name_from_topology,
 )
 
@@ -68,21 +67,6 @@ def test_read_lab_name_from_topology(tmp_path: Path) -> None:
         source="builtin",
     )
     assert _read_lab_name_from_topology(topology) == "geofinder-basic"
-
-
-def test_prepare_exec_command_strips_shebang() -> None:
-    script = "#!/bin/sh\necho hello\n"
-    command = _prepare_exec_command(script)
-    assert command.startswith("sh -c ")
-    assert "#!/bin/sh" not in command
-    assert "echo hello" in command
-
-
-def test_prepare_exec_command_quotes_special_chars() -> None:
-    script = 'echo "Server IP: ${SERVER_IP}"'
-    command = _prepare_exec_command(script)
-    assert command.startswith("sh -c ")
-    assert "Server IP" in command
 
 
 def test_parse_inspect_json_grouped_by_lab_name() -> None:

@@ -23,15 +23,6 @@ def _node_label_filter(node: str) -> str:
     return f"clab-node-name={node}"
 
 
-def _prepare_exec_command(script_content: str) -> str:
-    """Build a single shell command string for clab exec --cmd."""
-    lines = script_content.splitlines()
-    if lines and lines[0].startswith("#!"):
-        lines = lines[1:]
-    script_body = "\n".join(lines).strip()
-    return f"sh -c {shlex.quote(script_body)}"
-
-
 @dataclass(frozen=True)
 class _CommandResult:
     stdout: str
@@ -168,30 +159,31 @@ class ContainerlabCliAdapter:
         lab_info = _parse_inspect_json(payload, topology)
         return lab_info
 
-    def exec_script(
+    def copy_and_run_traffic_generator(
         self,
         topology: LabTopology,
         node: str,
-        script_path: Path,
+        traffic_script_path: Path,
         *,
         env: dict[str, str] | None = None,
     ) -> str:
-        if not script_path.exists():
-            msg = f"Script not found: {script_path}"
+        """Copy a traffic generator script into a node and run it via clab exec."""
+        if not traffic_script_path.exists():
+            msg = f"Traffic generator script not found: {traffic_script_path}"
             raise LabError(msg)
 
         lab_name = _read_lab_name_from_topology(topology)
         container = _container_netns(lab_name, node)
         remote_path = "/tmp/geofinder-traffic.sh"
         copy_result = subprocess.run(
-            ["docker", "cp", str(script_path), f"{container}:{remote_path}"],
+            ["docker", "cp", str(traffic_script_path), f"{container}:{remote_path}"],
             check=False,
             capture_output=True,
             text=True,
         )
         if copy_result.returncode != 0:
             stderr = copy_result.stderr.strip() or copy_result.stdout.strip()
-            msg = f"Failed to copy traffic script to {container}: {stderr}"
+            msg = f"Failed to copy traffic generator script to {container}: {stderr}"
             raise LabError(msg)
 
         exec_cmd = _build_remote_exec_cmd(remote_path, env)
@@ -258,16 +250,6 @@ class ContainerlabCliAdapter:
                 "Ensure traffic is running on the data interface during capture."
             )
             raise LabError(msg)
-
-    def run_command(
-        self,
-        args: list[str],
-        *,
-        check: bool = True,
-        input_text: str | None = None,
-    ) -> str:
-        """Run an arbitrary containerlab command."""
-        return self._run(args, check=check, input_text=input_text)
 
     def _run(
         self,

@@ -34,7 +34,7 @@ class GenerateTrafficUseCase:
             "GEOFINDER_TRAFFIC_IFACE": interface,
             "GEOFINDER_TRAFFIC_DURATION": str(duration_seconds),
         }
-        return self._lab_manager.exec_script(
+        return self._lab_manager.copy_and_run_traffic_generator(
             topology,
             node,
             traffic_script,
