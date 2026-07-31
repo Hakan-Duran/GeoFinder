@@ -102,6 +102,11 @@ def register_lab_commands(
         action="store_true",
         help="Generate traffic on eth1 during capture",
     )
+    capture_parser.add_argument(
+        "--no-zeek",
+        action="store_true",
+        help="Skip automatic Zeek processing after capture",
+    )
     capture_parser.set_defaults(handler=_handle_capture)
 
 
@@ -170,10 +175,16 @@ def _handle_capture(args: argparse.Namespace, ctx: AppContext) -> int:
         interface=args.interface,
         output_name=args.output,
         with_traffic=args.with_traffic,
+        process_with_zeek=not args.no_zeek,
     )
     print(f"Captured PCAP: {artifact.path}")
     print(f"  Size: {artifact.byte_size} bytes")
     print(f"  Ready for Zeek: {artifact.ready_for_zeek}")
+    if artifact.zeek_log_dir is not None:
+        log_files = sorted(artifact.zeek_log_dir.glob("*.log"))
+        print(f"  Zeek logs: {artifact.zeek_log_dir}")
+        for log_file in log_files:
+            print(f"    - {log_file.name} ({log_file.stat().st_size} bytes)")
     return 0
 
 

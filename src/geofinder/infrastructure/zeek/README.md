@@ -2,13 +2,21 @@
 
 Adapter for Zeek network analysis engine integration.
 
-## Contents (planned)
+## Implemented
 
-- Zeek binary/process invocation against PCAP files
-- Log output directory management
-- Zeek script loading and configuration
-- Health checks and version detection
+- `pcap_processor.py` — run Zeek against captured PCAP files and write logs under `ZEEK_LOG_DIR`
+
+## Usage
+
+After `geofinder lab capture`, Zeek runs automatically when `ZEEK_AUTO_PROCESS=true` (default).
+Logs are written to `data/zeek_logs/<pcap-stem>/` (for example `conn.log`, `dns.log`).
+
+Skip Zeek with:
+
+```bash
+geofinder lab capture basic-network --no-zeek
+```
 
 ## External Dependencies
 
-- Zeek installed on host or available via Docker
+- Zeek installed on host (`ZEEK_BINARY`, default `zeek`)

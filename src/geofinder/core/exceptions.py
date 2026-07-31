@@ -19,3 +19,7 @@ class TopologyNotFoundError(LabError):
 
 class PcapCaptureError(LabError):
     """Raised when PCAP capture fails."""
+
+
+class ZeekProcessingError(GeoFinderError):
+    """Raised when Zeek PCAP processing fails."""
