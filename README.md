@@ -97,8 +97,11 @@ geofinder lab deploy basic-network
 # Generate traffic between nodes
 geofinder lab traffic basic-network
 
-# Capture PCAP (ready for future Zeek processing)
+# Capture PCAP and run Zeek automatically
 geofinder lab capture basic-network --duration 30
+
+# Skip Zeek processing
+geofinder lab capture basic-network --duration 30 --no-zeek
 
 # Register your own topology
 geofinder lab register ./my-lab.clab.yml --description "Custom scenario"
@@ -107,7 +110,7 @@ geofinder lab register ./my-lab.clab.yml --description "Custom scenario"
 geofinder lab destroy basic-network
 ```
 
-Captured PCAPs are stored in `data/pcaps/` as `PcapArtifact` objects.
+Captured PCAPs are stored in `data/pcaps/` as `PcapArtifact` objects. Zeek logs are written to `data/zeek_logs/<pcap-stem>/` automatically after capture.
 
 ### Development
 

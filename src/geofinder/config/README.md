@@ -2,14 +2,9 @@
 
 Application configuration management using `pydantic-settings`.
 
-## Contents (planned)
+## Behavior
 
-- `Settings` model with environment variable binding
-- Neo4j, Zeek, and logging configuration sections
-- Environment-specific overrides (development, staging, production)
-
-## Rules
-
-- Configuration is loaded at the application boundary
-- Domain layer must not depend on this module
-- Secrets come from environment variables, never hardcoded
+- Settings are loaded from environment variables.
+- `.env` is read from the **project root** (next to `pyproject.toml`), even when you run `geofinder` from another directory.
+- An optional `.env` in the current working directory can override project values.
+- Copy `.env.example` to `.env` in the project root; `pip install -e` does **not** copy or create `.env`.

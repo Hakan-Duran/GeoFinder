@@ -15,7 +15,7 @@ Adapter for Containerlab network topology simulation.
 | `LabManager` | `ContainerlabCliAdapter` | Implemented |
 | `TopologyRegistry` | `FilesystemTopologyRegistry` | Implemented |
 | `PcapCapturer` | `ContainerlabPcapCapturer` | Implemented |
-| `PcapProcessor` | `ZeekPcapProcessor` (in `zeek/`) | Stub |
+| `PcapProcessor` | `ZeekPcapProcessor` (in `zeek/`) | Implemented |
 
 ## External Dependencies
 

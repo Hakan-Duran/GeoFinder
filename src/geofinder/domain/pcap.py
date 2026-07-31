@@ -19,6 +19,7 @@ class PcapArtifact(BaseModel):
     duration_seconds: int
     captured_at: datetime = Field(default_factory=datetime.now)
     byte_size: int | None = None
+    zeek_log_dir: Path | None = None
 
     @property
     def ready_for_zeek(self) -> bool:
