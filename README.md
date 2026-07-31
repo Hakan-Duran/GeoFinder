@@ -17,7 +17,7 @@ It ingests network traffic (PCAP files), processes them with Zeek, parses Zeek l
 | IOC enrichment | Planned |
 | Malware infrastructure correlation | Planned |
 | Visualization | Planned |
-| Containerlab network simulations | Planned |
+| Containerlab network simulations | In progress |
 | Suricata / Sysmon / Sigma / YARA | Future |
 
 ## Architecture
@@ -82,6 +82,32 @@ docker compose up -d neo4j
 ```
 
 Neo4j Browser: http://localhost:7474
+
+### Containerlab Labs
+
+Requires [Containerlab](https://containerlab.dev/install/) and Docker.
+
+```bash
+# List available topologies
+geofinder lab list-topologies
+
+# Deploy built-in client/server lab
+geofinder lab deploy basic-network
+
+# Generate traffic between nodes
+geofinder lab traffic basic-network
+
+# Capture PCAP (ready for future Zeek processing)
+geofinder lab capture basic-network --duration 30
+
+# Register your own topology
+geofinder lab register ./my-lab.clab.yml --description "Custom scenario"
+
+# Tear down
+geofinder lab destroy basic-network
+```
+
+Captured PCAPs are stored in `data/pcaps/` as `PcapArtifact` objects.
 
 ### Development
 
